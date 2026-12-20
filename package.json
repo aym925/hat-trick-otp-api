@@ -1,0 +1,18 @@
+{
+  "name": "hat-trick-otp-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure email OTP API for Hat Trick, deployable on Vercel",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check api/send-otp.js && node --check api/verify-otp.js && node --check api/verify-session.js && node --check lib/http.js && node --check lib/config.js && node --check lib/redis.js && node --check lib/otp.js && node --check lib/mailer.js && node --check lib/scripts.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.1"
+  }
+}
